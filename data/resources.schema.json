@@ -145,6 +145,15 @@
       "type": "string",
       "minLength": 1,
       "description": "Licence ou modèle d'accès si connu (texte libre ou identifiant SPDX). Facultatif."
+    },
+    "osintCategories": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9]*$"
+      },
+      "description": "Codes de la taxonomie OSINT (data/osint-categories.json) auxquels la ressource se rattache. Facultatif."
     }
   },
   "allOf": [

@@ -34,11 +34,12 @@ export const REQUIRED_FIELDS = [
   "status",
   "featured"
 ];
-export const OPTIONAL_FIELDS = ["added", "license"];
+export const OPTIONAL_FIELDS = ["added", "license", "osintCategories"];
 export const HEALTH_STATES = ["ok", "redirect", "blocked", "unreachable", "broken"];
 export const DESCRIPTION_RANGE = [40, 220];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const OSINT_CATEGORY = /^[A-Z][A-Z0-9]*$/;
 
 /** Retourne la liste des erreurs d'une fiche (tableau vide = valide). */
 export function validateResource(resource, { domainIds = [] } = {}) {
@@ -70,6 +71,15 @@ export function validateResource(resource, { domainIds = [] } = {}) {
   if (resource.status === "needs-review" && resource.verified !== null)
     errors.push(`${label}: needs-review resources must have verified=null`);
   if (resource.added && !DATE.test(resource.added)) errors.push(`${label}: added must use YYYY-MM-DD`);
+  if (resource.osintCategories !== undefined) {
+    if (!Array.isArray(resource.osintCategories)) errors.push(`${label}: osintCategories must be an array`);
+    else {
+      if (new Set(resource.osintCategories).size !== resource.osintCategories.length)
+        errors.push(`${label}: osintCategories must not contain duplicates`);
+      for (const code of resource.osintCategories)
+        if (typeof code !== "string" || !OSINT_CATEGORY.test(code)) errors.push(`${label}: invalid osintCategories code ${code}`);
+    }
+  }
   if (!Array.isArray(resource.language) || !Array.isArray(resource.tags)) errors.push(`${label}: language and tags must be arrays`);
   else {
     for (const language of resource.language) if (!LANGUAGES.includes(language)) errors.push(`${label}: unsupported language ${language}`);

@@ -65,6 +65,7 @@ test("les ressources nécessaires au site sont servies avec le bon type", async 
     "/js/shell.js": /javascript/,
     "/data/resources.json": /json/,
     "/data/resources.schema.json": /json/,
+    "/data/osint-categories.json": /json/,
     "/data/health.json": /json/,
     "/data/health.schema.json": /json/,
     "/data/schema.md": /markdown/,
