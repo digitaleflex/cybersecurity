@@ -122,6 +122,24 @@ test("les deux validateurs acceptent et refusent exactement les mêmes fiches", 
     ),
     "champ « verified » absent": (r) => {
       delete r.verified;
+    },
+    "taxonomie OSINT valide": (r) => {
+      r.osintCategories = ["WEBINT", "SOCMINT"];
+    },
+    "taxonomie OSINT vide": (r) => {
+      r.osintCategories = [];
+    },
+    "taxonomie OSINT en doublon": (r) => {
+      r.osintCategories = ["WEBINT", "WEBINT"];
+    },
+    "taxonomie OSINT en minuscules": (r) => {
+      r.osintCategories = ["webint"];
+    },
+    "taxonomie OSINT pas un tableau": (r) => {
+      r.osintCategories = "WEBINT";
+    },
+    "taxonomie OSINT code non texte": (r) => {
+      r.osintCategories = [1];
     }
   };
   const problems = [];
@@ -133,6 +151,17 @@ test("les deux validateurs acceptent et refusent exactement les mêmes fiches", 
     if (bySchema !== byRules) problems.push(`${name} : schéma=${bySchema} règles=${byRules}`);
   }
   assert.deepEqual(problems, []);
+});
+
+test("les codes OSINT des fiches appartiennent tous à data/osint-categories.json", () => {
+  const taxonomy = read("data/osint-categories.json");
+  const codes = taxonomy.categories.map((category) => category.code);
+  assert.equal(new Set(codes).size, codes.length, "codes de taxonomie uniques");
+  for (const resource of catalog.resources) {
+    for (const code of resource.osintCategories ?? []) {
+      assert.ok(codes.includes(code), `${resource.id} : code OSINT inconnu ${code}`);
+    }
+  }
 });
 
 test("data/health.json respecte son schéma et ne cite que des ressources du catalogue", () => {
