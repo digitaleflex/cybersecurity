@@ -32,15 +32,15 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.11",
-    "ajv": "^8.20.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "ajv": "^8.21.0",
     "axe-core": "^4.14.1",
     "chrome-launcher": "^1.2.3",
-    "eslint": "^10.16.0",
-    "globals": "^17.14.0",
-    "lighthouse": "^13.6.0",
-    "prettier": "^3.10.1",
-    "typescript": "^7.0.2"
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "lighthouse": "^13.9.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
   }
 }
